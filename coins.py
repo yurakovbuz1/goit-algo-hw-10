@@ -1,4 +1,4 @@
-
+import timeit
 def find_coins_greedy(sum: int, coins = [50, 25, 10, 5, 2, 1]):
     change = {}
     for i in range(len(coins)):
@@ -31,5 +31,7 @@ def find_min_coins(sum: int, coins=[50, 25, 10, 5, 2, 1]):
     
     return coins_count
 
-print(find_coins_greedy(129))
-print(find_min_coins(49))
+
+print(f"Greedy time: {timeit.timeit(lambda: find_coins_greedy(356), number=5)*1e3}ms")
+# print(find_coins_greedy(129))
+print(f"DP time: {timeit.timeit(lambda: find_min_coins(356), number=5)*1e3}ms")
